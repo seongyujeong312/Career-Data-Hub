@@ -1,0 +1,2 @@
+https://career-data-hub.ai.studio
+사용자 보고: CRUD 테스트 및 재배포 완료. 본 패키지에 최신 배포 화면과 CRUD 캡처는 미제공.

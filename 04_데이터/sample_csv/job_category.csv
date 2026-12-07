@@ -1,0 +1,26 @@
+﻿category_id,major_category_id,sub_category
+1,1,HRM
+2,1,HRD
+3,1,Talent Acquisition
+4,1,HR Operation
+5,1,Recruiting Coordinator
+6,1,Compensation & Benefits
+7,1,Labor Relations
+8,2,브랜드 마케팅
+9,2,디지털 마케팅
+10,3,재무관리
+11,3,회계
+12,4,소프트웨어 개발
+13,5,데이터 분석
+14,6,국내영업
+15,6,해외영업
+16,6,영업관리
+17,7,경영기획
+18,7,ESG
+19,8,SCM
+20,5,BI Analyst
+21,5,Data Scientist
+22,5,Data Engineer
+23,5,Data Governance
+24,5,ML Engineer
+25,1,People Analytics

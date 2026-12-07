@@ -1,0 +1,103 @@
+﻿테이블/VIEW,컬럼,데이터 타입,NULL 허용,키/인덱스(COLUMN_KEY),기본값(추출값),추가 속성,FK 참조,설명
+alio_code,code_type,varchar(20),NO,PRI,미표시,,,분류 유형
+alio_code,code,varchar(20),NO,PRI,미표시,,,분류 코드
+alio_code,code_name,varchar(100),NO,,미표시,,,분류 명칭
+alio_institution,institution_code,varchar(20),NO,PRI,미표시,,,기관 코드
+alio_institution,standard_code,varchar(20),NO,,미표시,,,표준 기관 코드
+alio_institution,institution_name,varchar(150),NO,,미표시,,,기관명
+alio_posting,external_id,bigint,NO,PRI,미표시,,raw_job_posting.external_id (fk_alio_posting_raw),잡알리오 공고 일련번호
+alio_posting,institution_code,varchar(20),NO,,미표시,,alio_institution.institution_code (fk_alio_posting_inst),기관 코드
+alio_posting,job_title,varchar(300),NO,,미표시,,,공고 제목
+alio_posting,experience_type,varchar(30),NO,,미표시,,,요구 경력
+alio_posting,headcount,int,NO,,미표시,,,원본 모집 인원
+alio_posting,start_date,date,NO,MUL,미표시,,,접수 시작일
+alio_posting,end_date,date,NO,,미표시,,,접수 마감일
+alio_posting,ongoing_yn,char(1),NO,,미표시,,,원본 진행 여부
+alio_posting,replacement_yn,char(1),NO,,미표시,,,대체인력 여부
+alio_posting,source_url,varchar(700),NO,,미표시,,,원본 제공 URL
+alio_posting_code,external_id,bigint,NO,PRI,미표시,,alio_posting.external_id (fk_alio_pc_post),잡알리오 공고 일련번호
+alio_posting_code,code_type,varchar(20),NO,PRI,미표시,,alio_code.code_type (fk_alio_pc_code),분류 유형
+alio_posting_code,code,varchar(20),NO,PRI,미표시,,alio_code.code (fk_alio_pc_code),분류 코드
+alio_review_candidate,external_id,bigint,NO,PRI,미표시,,alio_posting.external_id (fk_alio_candidate_post),잡알리오 공고 일련번호
+alio_review_candidate,target_group,varchar(10),NO,PRI,미표시,,,검토 대상 직무군
+alio_review_candidate,evidence_field,varchar(40),NO,,미표시,,,근거 원본 필드
+alio_review_candidate,evidence_text,varchar(300),NO,,미표시,,,근거 문구
+alio_review_candidate,review_status,varchar(20),NO,,CANDIDATE,,,검토 상태
+application,application_id,int,NO,PRI,미표시,auto_increment,,지원 고유번호
+application,user_id,int,NO,MUL,미표시,,user.user_id (fk_application_user_id),이용자 번호
+application,posting_id,int,NO,,미표시,,job_posting.posting_id (fk_application_posting_id),채용공고 번호
+application,applied_date,date,YES,,미표시,,,지원일
+application,application_status,"enum('지원 예정','서류 제출','서류 합격','면접','최종 합격','불합격','지원 철회')",NO,MUL,미표시,,,현재 지원 상태
+application,updated_at,datetime,NO,,미표시,,,최종 수정 일시
+application,memo,text,YES,,미표시,,,특이사항 및 메모
+bookmark,bookmark_id,int,NO,PRI,미표시,auto_increment,,관심 공고 고유번호
+bookmark,user_id,int,NO,MUL,미표시,,user.user_id (fk_bookmark_user_id),이용자 번호
+bookmark,posting_id,int,NO,,미표시,,job_posting.posting_id (fk_bookmark_posting_id),채용공고 번호
+bookmark,saved_at,datetime,NO,,미표시,,,저장 일시
+company,company_id,int,NO,PRI,미표시,auto_increment,,기업 고유번호
+company,company_name,varchar(100),NO,,미표시,,,기업명
+company,industry_id,int,NO,,미표시,,industry.industry_id (fk_company_industry_id),산업군 고유번호
+company,company_size,"enum('대기업','중견기업','중소기업','공공기관','기타','미확인')",NO,,미표시,,,기업 규모
+company,headquarters_location_id,int,NO,,미표시,,location.location_id (fk_company_headquarters_location_id),본사 소재지 번호
+industry,industry_id,int,NO,PRI,미표시,auto_increment,,산업군 고유번호
+industry,industry_name,varchar(80),NO,UNI,미표시,,,표준화 산업군명
+job_category,category_id,int,NO,PRI,미표시,auto_increment,,직무 고유번호
+job_category,major_category_id,int,NO,MUL,미표시,,job_major.major_category_id (fk_job_category_major_category_id),직무 대분류 번호
+job_category,sub_category,varchar(80),NO,,미표시,,,직무 소분류
+job_major,major_category_id,int,NO,PRI,미표시,auto_increment,,직무 대분류 번호
+job_major,major_category,varchar(50),NO,UNI,미표시,,,직무 대분류명
+job_posting,posting_id,int,NO,PRI,미표시,auto_increment,,공고 고유번호
+job_posting,company_id,int,NO,,미표시,,company.company_id (fk_job_posting_company_id),모집 기업 번호
+job_posting,category_id,int,NO,,미표시,,job_category.category_id (fk_job_posting_category_id),모집 직무 번호
+job_posting,location_id,int,YES,,미표시,,location.location_id (fk_job_posting_location_id),근무 지역 번호
+job_posting,job_title,varchar(200),NO,,미표시,,,채용공고 제목
+job_posting,employment_type,"enum('정규직','계약직','인턴','기타','미확인')",NO,,미표시,,,고용 형태
+job_posting,experience_type,"enum('신입','경력','신입·경력','무관','미확인')",NO,,미표시,,,요구 경력 유형
+job_posting,min_experience_years,"decimal(4,1)",YES,,미표시,,,최소 요구 경력 연수
+job_posting,posted_date,date,YES,MUL,미표시,,,공고 게시일
+job_posting,deadline,date,YES,,미표시,,,공고 마감일
+job_posting,deadline_type,"enum('기한 마감','채용 시 마감','상시 채용','미확인')",NO,,미표시,,,마감 유형
+job_posting,status,"enum('모집 중','모집 마감','채용 완료','확인 필요')",NO,MUL,확인 필요,,,모집 상태
+job_posting,status_checked_at,datetime,YES,,미표시,,,모집 상태 확인 일시
+location,location_id,int,NO,PRI,미표시,auto_increment,,지역 고유번호
+location,city,varchar(30),NO,MUL,미표시,,,"특별시, 광역시, 도"
+location,district,varchar(50),NO,,미표시,,,"시·군·구, 미확인 또는 해당 없음"
+platform,platform_id,int,NO,PRI,미표시,auto_increment,,플랫폼 고유번호
+platform,platform_name,varchar(80),NO,UNI,미표시,,,플랫폼명
+platform,homepage_url,varchar(700),YES,,미표시,,,플랫폼 홈페이지
+posting_skill,posting_skill_id,int,NO,PRI,미표시,auto_increment,,공고별 역량 고유번호
+posting_skill,posting_id,int,NO,MUL,미표시,,job_posting.posting_id (fk_posting_skill_posting_id),채용공고 번호
+posting_skill,skill_id,int,NO,MUL,미표시,,skill.skill_id (fk_posting_skill_skill_id),요구 역량 번호
+posting_skill,requirement_type,"enum('필수','우대')",NO,,미표시,,,"필수, 우대 구분"
+posting_source,source_id,int,NO,PRI,미표시,auto_increment,,출처 고유번호
+posting_source,posting_id,int,NO,,미표시,,job_posting.posting_id (fk_posting_source_posting_id),채용공고 번호
+posting_source,platform_id,int,NO,MUL,미표시,,platform.platform_id (fk_posting_source_platform_id),플랫폼 번호
+posting_source,posting_url,varchar(700),NO,UNI,미표시,,,채용공고 원문 URL
+posting_source,collected_date,date,NO,,미표시,,,최초 수집일
+posting_source,last_checked_at,datetime,NO,,미표시,,,최종 확인 일시
+qualification,qualification_id,int,NO,PRI,미표시,auto_increment,,자격요건 고유번호
+qualification,posting_id,int,NO,,미표시,,job_posting.posting_id (fk_qualification_posting_id),채용공고 번호
+qualification,qualification_type,"enum('업무','지원 자격','필수','우대')",NO,,미표시,,,"업무, 지원 자격, 필수, 우대 (중복되지 않는 추가 원문만 저장)"
+qualification,content,text,NO,,미표시,,,세부 내용
+raw_job_posting,external_id,bigint,NO,PRI,미표시,,,잡알리오 공고 일련번호
+raw_job_posting,collected_at_kst,datetime(3),NO,,미표시,,,수집 시각(KST)
+raw_job_posting,raw_data,json,NO,,미표시,,,원본 공고 JSON
+skill,skill_id,int,NO,PRI,미표시,auto_increment,,역량 고유번호
+skill,skill_name,varchar(100),NO,UNI,미표시,,,역량명
+skill,skill_category_id,int,NO,,미표시,,skill_category.skill_category_id (fk_skill_skill_category_id),역량 분류 번호
+skill_category,skill_category_id,int,NO,PRI,미표시,auto_increment,,역량 분류 번호
+skill_category,skill_category,varchar(80),NO,UNI,미표시,,,역량 분류명
+user,user_id,int,NO,PRI,미표시,auto_increment,,이용자 고유번호
+user,user_name,varchar(60),NO,,미표시,,,이용자 이름
+user,email,varchar(254),NO,UNI,미표시,,,이메일
+user,preferred_category_id,int,YES,,미표시,,job_category.category_id (fk_user_preferred_category_id),희망 직무 번호
+user,preferred_location_id,int,YES,,미표시,,location.location_id (fk_user_preferred_location_id),희망 근무 지역 번호
+user,preferred_employment_type,"enum('정규직','계약직','인턴','기타','미확인')",YES,,미표시,,,희망 고용 형태
+v_career_postings,posting_key,varchar(27),YES,,미표시,,,출처 접두사를 포함한 통합 식별자
+v_career_postings,data_type,varchar(6),YES,,미표시,,,SAMPLE 또는 REAL
+v_career_postings,employer_name,varchar(150),YES,,미표시,,,기업 또는 기관명
+v_career_postings,job_title,varchar(300),YES,,미표시,,,공고 제목
+v_career_postings,start_date,date,YES,,미표시,,,접수 시작일
+v_career_postings,end_date,date,YES,,미표시,,,접수 마감일
+v_career_postings,experience_type,varchar(30),YES,,미표시,,,요구 경력
+v_career_postings,source_status,varchar(1),YES,,미표시,,,원천 상태값(데이터 유형별 의미 차이)

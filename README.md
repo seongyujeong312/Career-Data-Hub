@@ -43,11 +43,8 @@ flowchart LR
     F --> G[Career Data Hub]
     D --> H[실제 데이터 분석]
     E --> I[가상 데이터 분석 및 CRUD]
-```
 
-## 4. 데이터베이스 ERD
-
-## 5. 주요 분석 결과
+## 4. 주요 분석 결과
 
 2026-12-04 수집된 실제 공고 681건의 정제 CSV를 로컬 SQLite에 적재해 실행한 결과이다. TiDB 직접 실행 증빙과는 구분한다.
 
@@ -65,7 +62,7 @@ flowchart LR
 | Q10. HR·DATA 직무 검토 후보 | 16행 / 고유 공고 15건 |
 
 
-## 6. 저장소 구성
+## 5. 저장소 구성
 
 ```text
 Career-Data-Hub/
@@ -79,14 +76,14 @@ Career-Data-Hub/
 └── 07_보고서_발표/   PPT, 발표 대본
 ```
 
-## 7. SQL 실행 안내
+## 6. SQL 실행 안내
 
 - 기존 데이터가 있는 DB: `03_SQL/03_queries.sql`의 분석 SELECT 및 `12_integrity_8_checks.sql` 등을 실행한다. 기존 CREATE/INSERT 파일을 다시 실행하지 않는다.
 - 재현용 새 빈 DB: `recruitment_3nf_db`라는 빈 데이터베이스를 준비하고 `01_schema.sql` → `02_load.sql` → 검증 SQL 순으로 실행한다. 별도의 재현 환경을 사용하며, 기존 운영 DB와 분리한다.
 
 이 저장소는 데이터베이스·분석·과제 산출물 아카이브이며, Google AI Studio 웹앱 전체 소스코드는 포함하지 않는다. 따라서 이 저장소만으로 웹앱 전체를 로컬에서 실행할 수 없다.
 
-## 8. 데이터 출처 및 보안
+## 7. 데이터 출처 및 보안
 
 - [공공데이터포털 — 재정경제부 공공기관 채용정보 조회서비스](https://www.data.go.kr/data/15125273/openapi.do)
 - [잡알리오](https://job.alio.go.kr/)
